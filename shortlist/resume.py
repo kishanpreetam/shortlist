@@ -117,7 +117,7 @@ EXTRA_SKILLS: dict[str, tuple[str, str]] = {
     "numpy": (r"numpy", "NumPy"), "jupyter": (r"jupyter", "Jupyter"), "bash": (r"\bbash\b|shell script", "Bash"),
     "csharp": (r"\bc#|\basp\.net\b|\.net (framework|core)", "C#"), "rust": (r"\brust\b", "Rust"),
     "html_css": (r"\bhtml5?\b|\bcss3?\b", "HTML/CSS"),
-    "ui_bakery": (r"ui bakery", "UI Bakery"), "google_workspace": (r"google workspace", "Google Workspace"),
+    "google_workspace": (r"google workspace", "Google Workspace"),
     "pyspark": (r"\bpyspark\b", "PySpark"), "azure_data_factory": (r"azure data factory|\badf\b(?= pipelines?|,| or| and|\))", "Azure Data Factory"),
     "adls": (r"azure data lake( storage)?|\badls( ?gen ?2)?\b", "Azure Data Lake Storage"),
     "fabric": (r"microsoft fabric|\bfabric (spark|notebooks?|lakehouse|pipelines?|data ?warehouse|workspace)", "Microsoft Fabric"),
@@ -165,7 +165,7 @@ CATEGORY = {t: kind for kind, names in {
             "adls fabric synapse event_hubs snowpipe snowsql informatica talend ssis relational_db metadata aws_glue s3 athena "
             "step_functions oozie azkaban druid airbyte prefect luigi nifi beam pubsub dataflow dataproc data_governance",
     "cloud": "aws gcp azure docker kubernetes terraform ci_cd fastapi flask django rest_api linux sagemaker ec2 jenkins graphql grafana "
-             "datadog vertex_ai bedrock pydantic streamlit ui_bakery azure_devops prometheus splunk ansible distributed_systems "
+             "datadog vertex_ai bedrock pydantic streamlit azure_devops prometheus splunk ansible distributed_systems "
              "automated_testing sdlc agile observability",
     "ml": "ml deep_learning pytorch tensorflow scikit_learn xgboost statistics forecasting ab_testing tableau power_bi looker excel nlp "
           "mlflow mlops computer_vision time_series causal_inference sas stata matlab spss alteryx google_analytics amplitude mixpanel "
@@ -586,7 +586,7 @@ _LIST = re.compile(r"(?:[A-Za-z][\w./+#-]*(?:\s+[A-Za-z][\w./+#-]*){0,3},\s+)+[A
 
 
 def derived_numbers(text: str) -> set[str]:
-    """Numbers a line proves without stating them: how many things it lists ("Salesforce, Google Workspace and SQL
+    """Numbers a line proves without stating them: how many things it lists ("Snowflake, BigQuery and SQL
     databases" is 3) and how often a schedule it states runs in a year (monthly is 12). Nothing is estimated."""
     out = set()
     for m in _LIST.finditer(text):
@@ -3139,7 +3139,7 @@ def printed_summary(text: str) -> str:
 
 
 def printed_dates(dates: str) -> str:
-    """May 2026 – Present prints as May 2026 - Present: one plain hyphen, the range form every resume parser reads."""
+    """Sep 2024 – Dec 2025 prints as Sep 2024 - Dec 2025: one plain hyphen, the range form every resume parser reads."""
     d = str(dates or "").strip()
     return re.sub(r"\s*(?:[\u2013\u2014\u2012]|-{1,2}|\bto\b)\s*", " - ", d) if re.search(r"\d", d) else d
 
