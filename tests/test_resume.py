@@ -164,10 +164,10 @@ class RewriteTest(unittest.TestCase):
         self.assertNotIn("at most two", rewrite.RULES)
 
     def test_a_tools_name_is_never_a_claim(self):
-        mine = "Built chatbot pages for the consortium website."
+        mine = "Built search pages for the product catalog website."
         tools = {"openai", "javascript", "python"}  # the role's own tools line
-        self.assertEqual(resume.rewrite_problems(mine, "Built chatbot pages in Python and JavaScript on the OpenAI API for the consortium website.", tools), [])
-        self.assertTrue(resume.rewrite_problems(mine, "Built and deployed chatbot pages on the OpenAI API for the consortium website.", tools))
+        self.assertEqual(resume.rewrite_problems(mine, "Built search pages in Python and JavaScript on the OpenAI API for the product catalog website.", tools), [])
+        self.assertTrue(resume.rewrite_problems(mine, "Built and deployed search pages on the OpenAI API for the product catalog website.", tools))
         api = "Built semantic search on the OpenAI API for 500 users."  # "API" doesn't make the line a production line
         self.assertTrue(resume.rewrite_problems(api, "Built and deployed semantic search on the OpenAI API for 500 users."))
         self.assertNotIn("theme:production", resume.rewrite_terms(api))
@@ -295,8 +295,8 @@ class RewriteTest(unittest.TestCase):
                      self.MINE.replace(" in ", ": "), self.MINE.replace(" with ", "; ")):
             with self.subTest(text):
                 self.assertFalse(self.kept(self.MINE, text))
-        line = "Built dashboards across 3 data systems: Salesforce and SQL."
-        self.assertTrue(self.kept(line, "Built dashboards across 3 data systems: SQL and Salesforce."))  # your own colon stays
+        line = "Built dashboards on two sources: Snowflake and SQL."
+        self.assertTrue(self.kept(line, "Built dashboards on two sources: SQL and Snowflake."))  # your own colon stays
         for odd in ("\U0001F680", "\u200b", "\u202e"):  # an emoji, a zero-width space, a right-to-left override
             with self.subTest(hex(ord(odd))):
                 self.assertFalse(self.kept(self.MINE, self.MINE.replace(" for ", f" {odd}for ")))
@@ -317,10 +317,10 @@ class PrintTest(unittest.TestCase):
         self.assertEqual(resume.sentence("Deployed dashboards for 5,000+ users. Orchestrated workflows with Airflow."),
                          "Deployed dashboards for 5,000+ users. Orchestrated workflows with Airflow.")
         self.assertEqual(resume.sentence("Built SQL pipelines for 1M+ rows"), "Built SQL pipelines for 1M+ rows.")  # a rewrite gets its period
-        self.assertEqual(resume.sentence("Across 3 systems: SQL and Salesforce."), "Across 3 systems: SQL and Salesforce.")
+        self.assertEqual(resume.sentence("Across 3 systems: SQL and Snowflake."), "Across 3 systems: SQL and Snowflake.")
         self.assertEqual(resume.printed("Replaced 20\u201330 minutes of research."), "Replaced 20-30 minutes of research.")
-        self.assertEqual(resume.printed_dates("May 2026 \u2013 Present"), "May 2026 - Present")  # one plain hyphen
-        self.assertEqual(resume.printed_dates("May 2026 to Present"), "May 2026 - Present")
+        self.assertEqual(resume.printed_dates("Sep 2024 \u2013 Present"), "Sep 2024 - Present")  # one plain hyphen
+        self.assertEqual(resume.printed_dates("Sep 2024 to Present"), "Sep 2024 - Present")
         self.assertEqual(resume.printed_dates("2025"), "2025")
 
     def test_the_summary_never_has_a_colon_or_semicolon(self):
@@ -951,7 +951,7 @@ class KeywordTest(unittest.TestCase):
     def test_a_different_word_that_starts_the_same_way_never_matches(self):
         self.assertEqual(resume.keyword_shown("Marketo", ["Built a job-market data pipeline."]), "")
         self.assertEqual(resume.keyword_shown("Agentforce", ["Built 10 AI Agents on AWS."]), "")
-        self.assertEqual(resume.keyword_shown("Marketing Automation Platforms (MAPs)", ["Built web maps for wildfire mitigation."]), "")
+        self.assertEqual(resume.keyword_shown("Marketing Automation Platforms (MAPs)", ["Built web maps for route planning."]), "")
         self.assertEqual(resume.keyword_shown("Node.js", ["Python, JavaScript, HTML"]), "")  # its own skill, not JavaScript
         self.assertEqual(resume.keyword_shown("communication skills", ["Communicating results to leadership."]), "close")
         self.assertEqual(resume.terms("Econometrics"), {})  # no metrics work inside a longer word
